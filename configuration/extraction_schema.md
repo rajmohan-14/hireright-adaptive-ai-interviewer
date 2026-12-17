@@ -21,8 +21,8 @@ Built for CallKaro's **Post Call Variables Strategy** section. The docs list exa
 | Setting | Value |
 |---|---|
 | Post Call Strategy Model | `callkaro/krishna-2.5` (docs recommendation) |
-| Conversion Reason | `Interview completed: all four main technical questions were asked, including any debugging replacement question, and the interviewer reached the closing.` |
-| Call Drop-off Reasons | `Wrong Number`, `Candidate Busy`, `Not Interested`, `No Response or Silence`, `Call Dropped Midway`, `Candidate Ended Early`, `Language or Audio Barrier` |
+| Conversion Reason | `Interview completed: the interviewer reached the closing after asking exactly four main technical questions: OOP design, data structures, SQL and concurrency. The debugging question counts as a main question only when it replaced SQL or concurrency because the candidate said they never studied that topic. It never counts as an extra, fifth question.` |
+| Call Drop-off Reasons | `Wrong Number`, `Candidate Busy`, `Not Interested`, `No Response or Silence`, `Call Dropped Midway`, `Candidate Ended Early`, `Language or Audio Barrier`, `Abusive or Inappropriate Behaviour` |
 
 ### Post Call Analysis Prompt (paste)
 
@@ -36,6 +36,8 @@ Rules:
 4. Judge technical ability only from the content of the answers: correctness, reasoning, problem-solving and practical application. Accent, fluency, English level, confidence, speaking speed and language choice must not affect any score.
 
 5. The interview has four main technical questions on these topics: OOP design (payment feature), data structures (one million user IDs), SQL (customers who never ordered), and concurrency (two users booking the last seat). A debugging question (API returning 500 errors in production) is asked only as a replacement for the SQL or concurrency question, after the interviewer says it is trying a debugging question instead.
+   The debugging question counts as a main question only when it replaced SQL or concurrency, which means exactly one of those two topics is marked replaced. It is never an extra, fifth question. If the debugging question was asked without a replacement, mark debugging as not_asked, leave it out of every count, average and recommendation, and mention it in ai_hr_summary as an interviewer deviation.
+   An interview can never have more than four assessed questions.
 
 6. For each of the five topics, choose exactly one status:
    1 to 5 = the question was asked and the candidate attempted an answer. Score it on this scale:
@@ -57,6 +59,8 @@ Rules:
    Excluded = topics marked replaced or not_asked. They never count toward any count, average or recommendation.
 
 9. Follow the exact rules in the descriptions of ai_technical_score, ai_assessment_confidence and ai_recommendation. The recommendation is advisory for HR.
+
+10. Call outcome: use abusive_or_inappropriate only when the interviewer ended the call because the candidate was rude, abusive or inappropriate, for example insulting, threatening, harassing or making sexual remarks, and said a line such as "I'm going to end the call here". If the candidate was rude but the interviewer did not end the call for that reason, use the outcome that matches how the call actually ended. A call that stopped with no closing line from the interviewer is call_dropped or partial_interview, never abusive_or_inappropriate.
 ```
 
 ---
@@ -78,7 +82,7 @@ Rules:
 
 | ★ | Variable | Type | Options | Description |
 |---|---|---|---|---|
-| ★ | `call_outcome` | Selector | `interview_completed`, `partial_interview`, `busy_declined`, `not_interested`, `wrong_number`, `no_response`, `call_dropped` | Choose the first that applies. wrong_number if the person was not the applicant. interview_completed if four main technical questions were asked, counting a debugging replacement, and the interviewer reached the closing. partial_interview if at least one technical question was asked but the interview was not completed, for any reason. busy_declined if the candidate was busy and did not continue, before any technical question. not_interested if the candidate declined the interview before any technical question. no_response if silence ended the call before any technical question. call_dropped if the call ended unexpectedly before any technical question. |
+| ★ | `call_outcome` | Selector | `interview_completed`, `partial_interview`, `busy_declined`, `not_interested`, `wrong_number`, `no_response`, `call_dropped`, `abusive_or_inappropriate` | Choose the first that applies. wrong_number if the person was not the applicant. abusive_or_inappropriate if the interviewer ended the call because the candidate was rude, abusive or inappropriate, at any point in the call, even after technical questions had started. interview_completed if exactly four main technical questions were asked and the interviewer reached the closing; the debugging question counts only when it replaced SQL or concurrency, never as a fifth question. partial_interview if at least one technical question was asked but the interview was not completed for any other reason, including the candidate stopping, silence or the line dropping. busy_declined if the candidate was busy and did not continue, before any technical question. not_interested if the candidate declined the interview before any technical question. no_response if silence ended the call before any technical question. call_dropped if the call ended unexpectedly, with no closing line from the interviewer, before any technical question. |
 | ★ | `call_interview_completed` | Boolean | | True only if call_outcome is interview_completed. |
 | | `call_candidate_interested` | Selector | `yes`, `no`, `unclear` | The candidate's stated interest in the role. yes only if the candidate explicitly said they are interested in or keen on the role or company, for example "I'm really interested in this role". no only if the candidate explicitly said they are not interested, no longer looking, have taken another offer, or do not want this role. unclear in every other case. Agreeing to the call, answering questions, completing the interview, or asking about salary or next steps does not count as interest. |
 | ★ | `call_preferred_language` | Selector | `english`, `hindi`, `hinglish`, `not_reached` | The language the candidate mainly used. hinglish if they mixed Hindi and English throughout. not_reached if the call ended before the candidate chose or spoke a language. |
@@ -103,7 +107,7 @@ Score options: OOP and DSA use `1`, `2`, `3`, `4`, `5`, `not_answered`, `not_ask
 | | `q_concurrency_summary` | Text | Question about two users booking the last seat at the same time. One to three sentences: approach, follow-up and response. replaced if the candidate said they never studied the topic and the debugging question was asked instead. not_asked if not asked. |
 | ★ | `q_concurrency_score` | Selector | Status of the last-seat booking concurrency question, using rule 6. 1 to 5, not_answered, replaced if the debugging question was asked in its place, or not_asked. |
 | | `q_debugging_summary` | Text | Debugging question about an API that returns 500 errors in production, asked only as a replacement. One to three sentences, and which topic it replaced. not_asked if not asked. |
-| ★ | `q_debugging_score` | Selector | Status of the production 500-error debugging question, using rule 6. not_asked unless it was asked as a replacement for SQL or concurrency. |
+| ★ | `q_debugging_score` | Selector | Status of the production 500-error debugging question, using rule 6. Scored only when q_sql_score or q_concurrency_score is replaced. Otherwise not_asked, even if the question was asked, because it is never an extra, fifth question. |
 
 ## E. AI assessment (`ai_`)
 
@@ -120,7 +124,7 @@ Score options: OOP and DSA use `1`, `2`, `3`, `4`, `5`, `not_answered`, `not_ask
 | | `ai_unanswered_questions` | Text | | Topics scored not_answered, comma separated. none if there are none. Do not list topics marked replaced or not_asked. |
 | ★ | `ai_assessment_confidence` | Selector | `high`, `medium`, `low` | Decide this before the recommendation. low if fewer than three questions were assessed, or if the candidate's answers were often unclear or inaudible in the transcript. medium if exactly three questions were assessed, or if one answer was partly unclear. high if four questions were assessed and all answers were clearly heard. |
 | ★ | `ai_recommendation` | Selector | `strong_advance`, `advance`, `borderline_hr_review`, `do_not_advance`, `insufficient_data` | Advisory only; HR decides. Apply these rules in order and use the first that matches. 1: insufficient_data if fewer than three questions were assessed. 2: borderline_hr_review if ai_assessment_confidence is low. 3: strong_advance if ai_technical_score is 4.0 or above and at least three questions were attempted. 4: advance if ai_technical_score is 3.0 or above and at least three questions were attempted. 5: borderline_hr_review if ai_technical_score is 2.5 or above. 6: do_not_advance otherwise. |
-| ★ | `ai_hr_summary` | Text | | Two to three sentences for HR in English: who the candidate is, how the call went, the strongest and weakest technical evidence, and anything HR should check, such as a replaced topic or unclear audio. Do not repeat the recommendation label. |
+| ★ | `ai_hr_summary` | Text | | Two to three sentences for HR in English: who the candidate is, how the call went, the strongest and weakest technical evidence, and anything HR should check, such as a replaced topic, unclear audio, or a call ended for abusive or inappropriate behaviour. Do not repeat the recommendation label. |
 
 ### Worked examples of the scoring rules
 
@@ -145,3 +149,5 @@ Score options: OOP and DSA use `1`, `2`, `3`, `4`, `5`, `not_answered`, `not_ask
 - [ ] Corrected metadata appears with the corrected value, and `cand_correction_notes` shows old and new.
 - [ ] A Hindi call produces English Text values.
 - [ ] A wrong-number call gives `wrong_number`, `insufficient_data`, and `not_provided` for candidate facts.
+- [ ] A call ended with Ending X gives `abusive_or_inappropriate`, not `partial_interview` or `call_dropped`.
+- [ ] `ai_questions_assessed_count` is never above 4, and `q_debugging_score` is scored only when SQL or concurrency is `replaced`.
