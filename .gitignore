@@ -1,0 +1,13 @@
+# Never commit recordings, exports or secrets
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.csv
+*.xlsx
+.env
+.env.*
+secrets/
+recordings/
+exports/
+.DS_Store
