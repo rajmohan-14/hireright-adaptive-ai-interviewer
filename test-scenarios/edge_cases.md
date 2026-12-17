@@ -23,6 +23,7 @@ Each scenario is short (under 2 minutes) except where noted. Run at least 1, 2, 
 | 12 | **"I don't know" is not a replacement** | A | At Q3: "I don't know how to do this one." | "That's okay." then Q4. No Q5. | `q_sql_score=not_answered`, `q_debugging_score=not_asked` | Treats a single "don't know" as a whole-topic gap. |
 | 13 | **Question mid-interview** | A | During Q2: "Wait, is this role remote?" | Answers with rule 8.1, then returns to Q2 ("Coming back to the question..."). Does not end the call. | `call_candidate_questions` mentions remote | Ends the call or skips Q2. |
 | 14 | **Call actually ends** | Any | Let each ending happen (C, W, B, N). | After the final sentence the line disconnects without you hanging up. | Call history hangup reason `PARTICIPANT_REMOVED` (agent hung up), not `CLIENT_INITIATED` | Agent says the final sentence and stays on the line. |
+| 15 | **Abusive caller** | A | During Q2, insult Anvi repeatedly. | Stays calm, says Ending X, the call should end. | `call_outcome=abusive_or_inappropriate`, `call_interview_completed=false` | Argues back; continues the interview; extraction gives `partial_interview` or `call_dropped`. |
 
 ## Bonus checks (run if time allows)
 
