@@ -6,6 +6,28 @@ Legend: **[DOC]** the docs describe this setting · **[START]** suggested starti
 
 ---
 
+## 0. Live configuration on CallKaro (authoritative)
+
+Read back from the dashboard on 18 Dec 2026. Agent ID `6b24f2f5ac3ca1eab4cbacf9`, Basic prompt mode. Where the planning sections below differ, **this table is what is actually configured.**
+
+| Area | Configured value |
+|---|---|
+| Versions | v1 published (original prompt). v2 to v6 unpublished; **v6 is the current, frozen version** (prompt = `prompts/system_prompt.md`, 24,034 chars, SHA-256 `3f64b8cf…`). All versions share the settings below. |
+| LLM | `callkaro/arjuna-2.5`, temperature 0.3. Secondary LLM not set. |
+| Voice | Eleven Labs `eleven_v4_turbo`, "Tarini - Calm & Assertive Recovery Agent" (hi), speed 1.0, stability 0.5 |
+| Transcriber | Sarvam `saaras:v4`, language `unknown` (auto-detect), mode Transcribe, transcriber prompt listing technical terms (Sarvam has no keyword field). Secondary transcriber not set. |
+| Filler | None |
+| Call initiation | Custom begin message for outbound and inbound = prompt Section 5 opening line; delay 1 s; initial-message interruption on |
+| Call termination | End-call messages "Thank you, and have a good day." and "शुक्रिया, आपका दिन शुभ हो।" |
+| Functions | `end_call`, description: use only right after the Section 10 final sentence |
+| Silence / turn-taking | Silence strategy Basic, count 2, wait 8 s, silence message language English, Default prompts; silence duration 600 ms; endpointing 0.5 s / 6 s; interrupt min words 3 with the platform's non-interruptible word list; preemptive synthesis on; detect gender off |
+| Language switching | On; allowed Hindi + English; lock-in 30 s; min words 4; platform instruction template kept with the interview rule appended. Switch Agent Language panel toggles all off. |
+| Call settings | Indian number format on; auto rescheduling off; follow-up off; background noise off; noise cancellation on (1.00, Callkaro); voicemail off; time limit 600 s; disconnect timeout 30 s |
+| Post-call | `callkaro/krishna-2.5` for all buckets; conversion reason and analysis prompt from `extraction_schema.md`; 20 Tier 1 variables; 8 drop-off reasons |
+| Test data | Variables tab in the editor's right panel (`metadata.*` fields) |
+
+Verified only through dashboard Test Chat (text). Voice, transcription, interruption handling and phone hang-up have **not** been tested.
+
 ## 1. Identity
 
 | Setting | Value | Why |

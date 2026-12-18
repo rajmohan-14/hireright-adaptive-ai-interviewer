@@ -14,6 +14,14 @@ Built for CallKaro's **Post Call Variables Strategy** section. The docs list exa
 
 ★ = **Tier 1**, configure these first (20 variables). The rest are Tier 2 if time allows.
 
+> **As configured on CallKaro (agent v6, verified 18 Dec 2026):**
+> - All 20 Tier 1 variables are configured; Tier 2 variables are **not** configured (so `call_candidate_interested` is not extracted yet).
+> - The CallKaro variable form has **no field for Selector options**. Each Selector's description therefore ends with "Choose exactly one of: …" listing the options from the Options column below.
+> - Defaults: Text `not_provided` (`none` for strengths and gaps), Selectors `not_provided` / `call_dropped` / `not_reached` / `not_asked` / `low` / `insufficient_data`, Booleans `false`, Number `0`.
+> - Drop-off reasons are entered in the form's UPPER_SNAKE style (`WRONG_NUMBER`, `CANDIDATE_BUSY`, …, `ABUSIVE_OR_INAPPROPRIATE_BEHAVIOUR`).
+> - Post Call Strategy Model is `callkaro/krishna-2.5` for all four call-duration buckets.
+> - Scoring leniency is an open issue (ISSUE-09 in `evaluation/test_results.md`); the analysis prompt has not been changed.
+
 ---
 
 ## A. Top-level settings

@@ -40,4 +40,4 @@ Example payload (API, profile B):
 }
 ```
 
-**Open question:** where the dashboard **Test Call** panel takes metadata values. The docs for test calls do not say. Send a screenshot of the Test Call panel so we can confirm before running profiles B–D. If the panel has no metadata input, use the API payload above or the CRM/lead upload (docs: CRM → Leads).
+**Test panel (verified 18 Dec 2026):** the agent editor's right-hand panel has a **Variables** tab listing `metadata.candidate_name`, `metadata.college`, `metadata.graduation_year` and `metadata.city`. Values entered there are used by Test Chat and Test Audio. Profiles A, C and E were used this way in tests T-01 to T-07 (see `evaluation/test_results.md`).
