@@ -8,16 +8,21 @@ A bilingual (English / Hindi / Hinglish) voice agent that runs first-round SDE s
 
 This table is the honest state of the project. A box is ticked only after the item is configured on the dashboard **and** tested on a real call.
 
-| Item | Written | Configured on CallKaro | Tested |
-|---|---|---|---|
-| System prompt | ✅ | ⬜ | ⬜ |
-| Voice / LLM / transcriber | ✅ | ⬜ | ⬜ |
-| Language switching | ✅ | ⬜ | ⬜ |
-| Metadata handling (incl. empty values) | ✅ | ⬜ | ⬜ |
-| Post-call variables (Tier 1) | ✅ | ⬜ | ⬜ |
-| English test call | ✅ script | n/a | ⬜ |
-| Hindi test call | ✅ script | n/a | ⬜ |
-| Edge cases | ✅ scenarios | n/a | ⬜ |
+| Item | Written | Configured on CallKaro | Tested (text chat) | Tested (voice) |
+|---|---|---|---|---|
+| System prompt (v6) | ✅ | ✅ v6 saved, not yet published | ✅ T-01 to T-07 | ⬜ |
+| Voice / LLM / transcriber | ✅ | ✅ | n/a | ⬜ |
+| Language switching | ✅ | ✅ | ✅ H1 (T-06, T-07) | ⬜ |
+| Metadata handling (incl. empty values) | ✅ | ✅ | ✅ T-01b, T-02, T-07 | ⬜ |
+| Post-call variables (Tier 1) | ✅ | ✅ 20 variables | ✅ T-02, T-06 (scoring leniency open) | ⬜ |
+| `end_call` termination | ✅ | ✅ | ✅ T-02, T-06 | ⬜ |
+| English test call (E1) | ✅ script | n/a | ✅ T-02 | ⬜ |
+| Hindi test call (H1) | ✅ script | n/a | ✅ T-07, 1 open issue | ⬜ |
+| Edge cases | ✅ scenarios | n/a | EC7 only (T-01b) | ⬜ |
+
+Full evidence, verbatim transcripts and open issues: [`evaluation/test_results.md`](evaluation/test_results.md). Live dashboard values: section 0 of [`configuration/agent_configuration.md`](configuration/agent_configuration.md).
+
+**Open issues at submission:** one remaining feminine verb form for the candidate in Hindi (ISSUE-06, reduced); post-call scores cluster at 5 (ISSUE-09, unresolved); voice, transcription and phone hang-up untested.
 
 ## Business problem
 
