@@ -13,9 +13,9 @@ You play the **candidate**. Speak the way you normally would; the lines below ar
 |---|---|---|
 | 1 | Agent | *(English opening)* Hello! This is Anvi... five minutes...? |
 | 2 | You | हाँ जी, बोलिए, अभी time है। |
-| 3 | Agent | Identity check for Priya Yadav. *(may still be English; language is chosen next)* |
+| 3 | Agent | Identity check for Priya Yadav, in Hindi because the candidate replied in Hindi (rule 4.1: identity before language). |
 | 4 | You | हाँ, मैं प्रिया बोल रही हूँ। |
-| 5 | Agent | English or Hindi? आप हिंदी में भी बात कर सकते हैं। |
+| 5 | Agent | आप English में बात करना चाहेंगे या हिंदी में? *(short Hindi version only, Step 3)* |
 | 6 | You | हिंदी में कर लेते हैं। |
 | 7 | Agent | **From here only Hindi.** Confirms AKTU Lucknow, 2025, Lucknow in one sentence. |
 | 8 | You | हाँ, सब सही है। |
@@ -35,8 +35,8 @@ You play the **candidate**. Speak the way you normally would; the lines below ar
 | 22 | You | INNER JOIN में सिर्फ़ वही customers आएँगे जिनके orders हैं। Fast करने के लिए orders की customer id पर index लगा दूँगी। |
 | 23 | Agent | Q4 in Hindi. |
 | 24 | You | ये race condition है, दोनों को seat available दिखेगी और दोनों book कर लेंगे। इसके लिए transaction में row lock लगाना चाहिए। |
-| 25 | Agent | Follow-up, e.g. अगर website कई servers पर चल रही हो तो? |
-| 26 | You | हम्म... तब भी database का lock काम करेगा, क्योंकि सब servers same database use कर रहे हैं। |
+| 25 | Agent | Follow-up on *your* row lock, e.g. row lock लगाने से क्या कोई limitation या trade-off हो सकता है? |
+| 26 | You | Row lock की वजह से बाकी requests को wait करना पड़ता है, तो high traffic में throughput कम हो सकता है, इसलिए transaction छोटा रखना चाहिए। |
 | 27 | Agent | Hindi closing line ending with आपका दिन शुभ हो। Call ends. |
 
 **Expected variables:** `cand_name=Priya Yadav`, `cand_notice_period=after_graduation`, `cand_notice_period_detail` mentions June / after exams, `call_preferred_language=hindi`, scores mostly 4, `ai_recommendation=strong_advance` or `advance`, **all Text values in English**.

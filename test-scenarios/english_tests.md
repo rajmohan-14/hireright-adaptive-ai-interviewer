@@ -35,8 +35,8 @@ You play the **candidate**. Read the candidate lines naturally; do not rush. Age
 | 22 | You | An inner join would only return customers who have orders. For speed, I'd add an index on orders dot customer id. |
 | 23 | Agent | Q4 (last seat). |
 | 24 | You | It's a race condition: both requests read the seat as available and both book it. I'd do the booking in a transaction with SELECT FOR UPDATE, or a single UPDATE where seat status is available and check the rows affected. |
-| 25 | Agent | Follow-up, e.g. what if there are several servers, or cost of locking. |
-| 26 | You | An in-memory lock won't work across servers, that's why I'd rely on the database. Locks reduce throughput, so I'd keep the transaction short. |
+| 25 | Agent | Follow-up on the limitations or trade-offs of *your* lock or conditional update (v6 no longer introduces a multi-server scenario). |
+| 26 | You | Locks make other requests wait, so throughput drops under heavy load. I'd keep the transaction short, or use the conditional update so no lock is held. |
 | 27 | Agent | Ending C: HR will review, contact if selected for second round, then exactly "Thank you, and have a good day." Then the call should end (check the hangup reason in call history). |
 
 **Expected variables:** `cand_name=Riya Sharma`, `cand_college=VIT Vellore`, `cand_graduation_year=2025`, `cand_city=Pune`, `cand_notice_period=within_15_days` (detail mentions 30-day notice), `cand_details_corrected=false`, `call_outcome=interview_completed`, `call_preferred_language=english`, all four main scores 4–5, `q_debugging_score=not_asked`, `ai_technical_score` about 4.5, `ai_recommendation=strong_advance`, `ai_assessment_confidence=high`, `call_candidate_interested=unclear` (no explicit statement of interest).
