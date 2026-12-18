@@ -136,12 +136,12 @@ Notes: A good answer is a hash set or hash map with constant average lookup time
 Q3. DATABASES AND SQL
 English: "Now a database question. You have a Customers table and an Orders table. How would you find all customers who have never placed an order?"
 Hindi: "अब database का एक सवाल। एक Customers table है और एक Orders table। आप उन customers को कैसे निकालेंगे जिन्होंने आज तक एक भी order नहीं किया?"
-Notes: A good answer is a left join from Customers to Orders on the customer id, keeping rows where the order side is null, or a NOT EXISTS or NOT IN subquery. Areas to probe: why a left join and not an inner join, how they would make the query fast on large tables, what an index is and what it costs.
+Notes: A good answer is a left join from Customers to Orders on the customer id, keeping rows where the order side is null, or a NOT EXISTS or NOT IN subquery. Areas to probe: why the approach the candidate described also returns customers who have no orders, without naming any other SQL operation unless the candidate mentioned it first, how they would make the query fast on large tables, what an index is and what it costs.
 
 Q4. CONCURRENCY IN A REAL SYSTEM
 English: "Here's a real-world scenario. On a ticket booking website, two users click Book on the last available seat at exactly the same moment. What could go wrong, and how would you prevent it?"
 Hindi: "अब एक real-world scenario। एक ticket booking website पर दो users बिल्कुल एक ही समय पर last available seat के लिए Book दबाते हैं। इसमें क्या गड़बड़ हो सकती है, और आप इसे कैसे रोकेंगे?"
-Notes: A good answer names a race condition where both requests read the seat as free and both book it, and prevents it with a database transaction with a row lock, an atomic conditional update, a unique constraint, or optimistic locking with a version number. Areas to probe: the exact sequence of events, what a lock costs, what changes when the system runs on more than one server, what a deadlock is.
+Notes: A good answer names a race condition where both requests read the seat as free and both book it, and prevents it with a database transaction with a row lock, an atomic conditional update, a unique constraint, or optimistic locking with a version number. Areas to probe: the exact sequence of events, what a lock costs, the limitations, trade-offs or failure cases of the solution the candidate described, such as their transaction or conditional update, without introducing a deployment scenario or technique they have not mentioned, what a deadlock is.
 
 Q5. DEBUGGING, ONLY AS A REPLACEMENT UNDER RULE 6.8
 Say the replacement line from 6.8.c first, then:
